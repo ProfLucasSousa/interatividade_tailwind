@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interatividade Tailwind</title>
+    <!-- Carrega o Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<!-- Body com margens e layout flex centralizado verticalmente -->
+<body class="m-4 flex items-center flex-col">
+    
+    <!-- Link estilizado como botão que redireciona para dark.html em nova aba -->
+    <!-- hover: muda cor ao passar mouse | focus: adiciona anel ao focar | active: cor ao clicar -->
+    <a href="dark.html" target="_blank"
+        class="bg-blue-500 hover:bg-blue-700 focus:ring-4 active:bg-blue-900 text-white font-bold py-2 px-4 rounded mb-4">
+        Interaja comigo
+    </a>
+
+    <!-- Exemplo de uso do modificador 'group' -->
+    <!-- Quando passa o mouse no div pai, os elementos filhos com 'group-hover' são estilizados -->
+    <!-- Exemplo de uso do modificador 'group' -->
+    <!-- Quando passa o mouse no div pai, os elementos filhos com 'group-hover' são estilizados -->
+    <div class="group p-4 bg-gray-100 hover:bg-gray-200 rounded-lg mb-4">
+        <!-- O título muda de cor quando o mouse passa no div pai -->
+        <h2 class="text-lg font-bold group-hover:text-blue-500">Título</h2>
+        <!-- O texto fica sublinhado quando o mouse passa no div pai -->
+        <p class="group-hover:underline">Texto ao passar o mouse</p>
+    </div>
+
+    <!-- Exemplo 1 de 'peer': checkbox que controla visibilidade de outro elemento -->
+    <!-- O input é marcado com 'peer' e fica escondido -->
+    <!-- Exemplo 1 de 'peer': checkbox que controla visibilidade de outro elemento -->
+    <!-- O input é marcado com 'peer' e fica escondido -->
+    <div class="mb-4">
+        <input type="checkbox" id="mostrar" class="peer hidden" />
+        <label for="mostrar" class="cursor-pointer text-blue-500">Mostrar mensagem</label>
+
+        <!-- Este div só aparece quando o checkbox acima (peer) está marcado -->
+        <!-- peer-checked:block significa: se o peer estiver checked, aplica 'block' -->
+        <div class="mt-2 hidden peer-checked:block text-green-600">
+            Checkbox marcado! 🎉
+        </div>
+    </div>
+
+    <!-- Exemplo 2 de 'peer': menu dropdown usando checkbox -->
+    <!-- Exemplo 2 de 'peer': menu dropdown usando checkbox -->
+    <div class="mb-8">
+        <input type="checkbox" id="menu" class="peer hidden" />
+        <label for="menu" class="cursor-pointer bg-blue-500 text-white py-2 px-4 rounded">Menu</label>
+
+        <!-- Menu que aparece quando o checkbox está marcado -->
+        <div class="hidden peer-checked:block mt-2 border rounded p-2">
+            <a href="#" class="block p-2 hover:bg-gray-100">Item 1</a>
+            <a href="#" class="block p-2 hover:bg-gray-100">Item 2</a>
+        </div>
+    </div>
+
+    <!-- Exemplo 3 de 'peer': modal usando checkbox -->
+    <!-- Modal com overlay escuro que ocupa a tela inteira quando ativado -->
+    <!-- Exemplo 3 de 'peer': modal usando checkbox -->
+    <!-- Modal com overlay escuro que ocupa a tela inteira quando ativado -->
+    <div class="mb-4">
+        <input type="checkbox" id="abrir" class="peer hidden" />
+        <label for="abrir" class="cursor-pointer bg-green-500 text-white px-4 py-2 rounded">Abrir Modal</label>
+
+        <!-- fixed: posição fixa | inset-0: ocupa toda a tela | bg-black/50: fundo preto com 50% opacidade -->
+        <!-- hidden: escondido por padrão | peer-checked:flex: mostra como flex quando checkbox marcado -->
+        <div class="fixed inset-0 bg-black/50 hidden peer-checked:flex items-center justify-center">
+            <!-- Caixa do modal com suporte a dark mode -->
+            <div class="bg-white p-6 rounded shadow-md max-w-sm dark:bg-gray-800 dark:text-white">
+                <p>Conteúdo do modal</p>
+                <!-- Label que funciona como botão para fechar (desmarca o checkbox) -->
+                <label for="abrir"
+                    class="cursor-pointer mt-4 inline-block bg-red-500 text-white px-4 py-2 rounded">Fechar</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sistema de abas usando radio buttons e 'peer' nomeados -->
+    <!-- peer/nome permite referenciar peers específicos -->
+    <!-- Sistema de abas usando radio buttons e 'peer' nomeados -->
+    <!-- peer/nome permite referenciar peers específicos -->
+    <div class="p-8 max-w-lg mx-auto">
+
+        <!-- Radio button para primeira aba, marcado como 'peer/aba1' e checado por padrão -->
+        <input type="radio" id="tab1" name="tabs" class="peer/aba1 hidden" checked />
+        <label for="tab1"
+            class="inline-block cursor-pointer px-4 py-2 text-gray-500
+                          hover:text-gray-700
+                          peer-checked/aba1:text-blue-600 peer-checked/aba1:border-b-2 peer-checked/aba1:border-blue-600">
+            Aba 1
+        </label>
+
+        <!-- Radio button para segunda aba, marcado como 'peer/aba2' -->
+        <input type="radio" id="tab2" name="tabs" class="peer/aba2 hidden" />
+        <label for="tab2"
+            class="inline-block cursor-pointer px-4 py-2 text-gray-500
+                          hover:text-gray-700
+                          peer-checked/aba2:text-blue-600 peer-checked/aba2:border-b-2 peer-checked/aba2:border-blue-600">
+            Aba 2
+        </label>
+
+        <!-- Linha separadora abaixo das abas -->
+        <div class="w-full border-t border-gray-300 -mt-px"></div>
+
+        <!-- Conteúdo da Aba 1: só aparece quando peer/aba1 está checked -->
+        <!-- Conteúdo da Aba 1: só aparece quando peer/aba1 está checked -->
+        <div class="py-4 hidden peer-checked/aba1:block">
+            <p class="text-lg font-semibold">Conteúdo da Aba 1 🚀</p>
+            <p>Agora este conteúdo é um irmão direto do input. A relação `peer` funciona.</p>
+        </div>
+
+        <!-- Conteúdo da Aba 2: só aparece quando peer/aba2 está checked -->
+        <div class="py-4 hidden peer-checked/aba2:block">
+            <p class="text-lg font-semibold">Conteúdo da Aba 2 ✨</p>
+            <p>Este também é um irmão do seu respectivo input e agora aparece corretamente.</p>
+        </div>
+
+    </div>
+
+    <!-- Botão com transição suave de cor usando CSS transition -->
+    <!-- duration-300: transição de 300ms -->
+    <button class="bg-purple-500 hover:bg-purple-700 text-white py-2 px-4 rounded transition duration-300 mb-4">
+        Hover com transição
+    </button>
+
+    <!-- Input de texto com estilo de foco personalizado -->
+    <!-- focus:outline-none: remove outline padrão | focus:ring-2: adiciona anel de 2px ao focar -->
+    <input type="text" placeholder="Digite algo"
+        class="border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 p-2 mb-4">
+
+    <!-- Botão desativado com aparência de "não clicável" -->
+    <!-- opacity-50: 50% de opacidade | cursor-not-allowed: cursor de proibido -->
+    <button class="bg-gray-400 text-white py-2 px-4 rounded opacity-50 cursor-not-allowed" disabled>
+        Desativado
+    </button>
+
+</body>
+
+</html>

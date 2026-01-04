@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR"> 
+<head>
+  <meta charset="UTF-8">
+  <!-- Carrega o Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configura o Tailwind para usar modo dark baseado em classe
+    // darkMode: 'class' significa que o modo dark é ativado adicionando a classe 'dark' no elemento <html>
+    // (ao invés de usar a preferência do sistema operacional)
+  tailwind.config = {
+    darkMode: 'class'
+  }
+</script>
+</head>
+<!-- Body com cores que mudam automaticamente quando a classe 'dark' é aplicada -->
+<!-- bg-white: fundo branco no modo claro | dark:bg-gray-900: fundo cinza escuro no modo dark -->
+<!-- text-black: texto preto no modo claro | dark:text-white: texto branco no modo dark -->
+<!-- min-h-screen: altura mínima de 100vh | flex e justify-center: centraliza conteúdo -->
+<body class="bg-white dark:bg-gray-900 text-black dark:text-white min-h-screen flex flex-col items-center justify-center">
+
+  <!-- Botão que alterna entre modo claro e escuro -->
+  <button id="toggle-dark" class="mb-6 px-4 py-2 bg-blue-500 text-white rounded">
+    Alternar Dark Mode
+  </button>
+
+  <!-- Card com estilos diferentes em modo claro e dark -->
+  <!-- bg-gray-100: fundo cinza claro | dark:bg-gray-800: fundo cinza médio no modo dark -->
+  <div class="p-6 rounded bg-gray-100 dark:bg-gray-800">
+    <p>Este card muda com o dark mode 🌙</p>
+  </div>
+
+  <script>
+    // JavaScript que controla o toggle do dark mode
+    const btn = document.getElementById('toggle-dark');
+    // Ao clicar no botão, adiciona ou remove a classe 'dark' do elemento <html>
+    btn.addEventListener('click', () => {
+      // toggle: se a classe existe, remove; se não existe, adiciona
+      document.documentElement.classList.toggle('dark');
+    });
+  </script>
+</body>
+</html>
